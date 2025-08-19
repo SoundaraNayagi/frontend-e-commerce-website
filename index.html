@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopline - Men's Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: gray;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: sandalwood;
+      color: black;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 { font-size: 30px; margin: 0; }
+    nav a { color: white; margin-left: 20px; text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    .cart-icon { font-size: 22px; }
+
+    .hero {
+      background: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+    .hero h2 { font-size: 48px; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 10px; }
+
+    .description {
+      background: linear-gradient(135deg, #ff8c00, #ff2d55);
+      color: white;
+      padding: 30px;
+      margin: 30px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 500;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .product-card:hover { transform: scale(1.05); }
+    .product-card img { max-width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+    .product-card h3 { font-size: 18px; margin: 10px 0 5px; }
+    .product-card p { color: #444; font-weight: bold; }
+    .product-card button {
+      background: #2d2d44; color: white; padding: 8px 15px; border: none; border-radius: 5px;
+      cursor: pointer; margin-top: 10px; transition: 0.2s;
+    }
+    .product-card button:hover { background: #ff6600; }
+
+    .categories { display: flex; justify-content: center; flex-wrap: wrap; padding: 20px; gap: 20px; }
+    .category {
+      flex: 1 1 200px; background: #fff; padding: 30px; border-radius: 10px;
+      text-align: center; box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      cursor: pointer; transition: 0.2s;
+    }
+    .category:hover { transform: translateY(-5px); background: #ffefef; }
+
+    footer { background: #1e1e2f; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+    #searchBox {
+      padding: 10px;
+      width: 80%;
+      max-width: 400px;
+      margin: 10px auto;
+      display: block;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #notFoundMsg {
+      color: red;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SHOPLINE</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#electronics">Electronics</a>
+    <a href="#gifts">Gifts</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#login">Login</a>
+    <a href="#" class="cart-icon">🛒</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Welcome to Men's Store</h2>
+</section>
+
+<div class="description">
+  <p><i>Welcome to <strong>Men’s Store</strong>, your ultimate destination for style, comfort, and elegance. Here, fashion meets functionality with our premium collection of apparel, footwear, and accessories. We believe every man deserves to look sharp and feel confident. Whether you’re dressing up for an occasion or keeping it casual, we’ve got something tailored for you. Explore trendy jackets, stylish shoes, classy watches, and tech gadgets that define your personality. Our store is more than shopping – it’s a lifestyle upgrade. With handpicked items, affordable prices, and unbeatable quality, Shopline Men’s Store ensures you always stand out. Step in today, and discover the fashion you deserve.</i></p>
+</div>
+
+<h2 class="section-title" id="fashion" style="text-align:center;">
+  --------------------------------------------------------------------Our Products------------------------------------------------------------------------
+</h2>
+
+<input type="text" id="searchBox" placeholder="Search products..." onkeyup="searchProducts()">
+<p id="notFoundMsg">Item Not Found</p>
+<div class="products" id="productList"></div>
+
+<div class="categories">
+  <div class="category" onclick="scrollToSection('fashion')">👕 Fashion</div>
+  <div class="category" onclick="scrollToSection('electronics')">💻 Electronics</div>
+  <div class="category" onclick="scrollToSection('home')">🏠 Home</div>
+  <div class="category" onclick="scrollToSection('gifts')">🎁 Gifts</div>
+</div>
+
+<div>
+  <section id="dashboard" style="padding:40px; text-align:center;">
+    <h2>Dashboard</h2>
+    <p id="userDetails">Please login to view your details.</p>
+  </section>
+
+  <section id="login" style="padding:40px; text-align:center;">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Name"><br><br>
+    <input type="password" id="password" placeholder="Enter Password"><br><br>
+    <button onclick="loginUser()">Login</button>
+  </section>
+</div>
+
+<footer>
+  <p>&copy; 2025 Shopline. All Rights Reserved.</p>
+</footer>
+
+<script>
+  let allProducts = [
+    {name:"Shoes", price:"Rs.4000", desc:"Trendy and durable sneakers", img:"https://ik.imagekit.io/pdraqpghr/soundarya/shoe.jpg"},
+    {name:"Headphones", price:"Rs.2000", desc:"Crystal clear sound", img:"https://ik.imagekit.io/pdraqpghr/soundarya/headset.jpg"},
+    {name:"Watch", price:"Rs.5000", desc:"Stylish wrist watch", img:"https://ik.imagekit.io/pdraqpghr/soundarya/watch.jpg"},
+    {name:"Backpack", price:"Rs.1500", desc:"Spacious and lightweight", img:"https://ik.imagekit.io/pdraqpghr/soundarya/bag.jpg"},
+    {name:"Laptop", price:"Rs.75000", desc:"High performance laptop", img:"https://ik.imagekit.io/pdraqpghr/soundarya/laptop.jpg"},
+    {name:"Sunglasses", price:"Rs.2500", desc:"UV protection shades", img:"https://ik.imagekit.io/pdraqpghr/soundarya/sunglass.jpg"},
+    {name:"Smartphone", price:"Rs.45000", desc:"Latest Android phone", img:"https://ik.imagekit.io/pdraqpghr/soundarya/mobile.jpg"},
+    {name:"Jacket", price:"Rs.3000", desc:"Warm and fashionable", img:"https://ik.imagekit.io/pdraqpghr/soundarya/jacket.jpg"},
+    {name:"Perfume", price:"Rs.1800", desc:"Long lasting fragrance", img:"https://ik.imagekit.io/pdraqpghr/soundarya/perfume.jpg"},
+    {name:"Wallet", price:"Rs.1200", desc:"Leather men’s wallet", img:"https://ik.imagekit.io/pdraqpghr/soundarya/purse.jpg"},
+    {name:"Belt", price:"Rs.900", desc:"Stylish leather belt", img:"https://ik.imagekit.io/pdraqpghr/soundarya/belt.jpg"},
+    {name:"Shoes Formal", price:"Rs.3500", desc:"Elegant office shoes", img:"https://ik.imagekit.io/pdraqpghr/soundarya/casual.jpg"},
+    {name:"Gaming Console", price:"Rs.40000", desc:"Latest gaming console", img:"https://ik.imagekit.io/pdraqpghr/soundarya/game.jpg"},
+    {name:"Earbuds", price:"Rs.3500", desc:"Wireless earbuds", img:"https://ik.imagekit.io/pdraqpghr/soundarya/earpods.jpg"},
+    {name:"Blazer", price:"Rs.4500", desc:"Premium party blazer", img:"https://ik.imagekit.io/pdraqpghr/soundarya/blaser.jpg"},
+    {name:"Casual T-Shirt", price:"Rs.800", desc:"Cool cotton t-shirt", img:"https://ik.imagekit.io/pdraqpghr/soundarya/tshirt.jpg"},
+    {name:"Jeans", price:"Rs.2000", desc:"Slim fit denim jeans", img:"https://ik.imagekit.io/pdraqpghr/soundarya/jean.jpg"},
+    {name:"Sneakers", price:"Rs.3000", desc:"Trendy sneakers for men", img:"https://ik.imagekit.io/pdraqpghr/soundarya/sneakers.jpg"},
+    {name:"Smartwatch", price:"Rs.10000", desc:"Fitness & notifications", img:"https://ik.imagekit.io/pdraqpghr/soundarya/smart.jpg"},
+    {name:"Gift Combo", price:"Rs.2500", desc:"Perfect men’s gift set", img:"https://ik.imagekit.io/pdraqpghr/soundarya/gift.jpg"}
+  ];
+
+  let cart = [];
+
+  function renderProducts(products = allProducts){
+    let container = document.getElementById("productList");
+    container.innerHTML = "";
+    products.forEach((p,i)=>{
+      container.innerHTML += `
+        <div class="product-card">
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>${p.price}</p>
+          <small>${p.desc}</small><br>
+          <button onclick="addToCart(${allProducts.indexOf(p)})">Add to Cart</button>
+        </div>`;
+    });
+  }
+
+  function addToCart(i){ 
+    cart.push(allProducts[i]);
+    alert(allProducts[i].name + " added to cart!");
+    updateDashboard();
+  }
+
+  function loginUser(){
+    let user = document.getElementById("username").value;
+    if(user){
+      localStorage.setItem("user", user);
+      updateDashboard();
+      alert("Login Successful!");
+    }
+  }
+
+  function updateDashboard(){
+    let user = localStorage.getItem("user");
+    let detail = document.getElementById("userDetails");
+    if(user){
+      let items = cart.map(c => c.name).join(", ");
+      detail.innerHTML = `<strong>Name:</strong> ${user}<br><strong>Cart Items:</strong> ${cart.length}<br><strong>Products:</strong> ${items}`;
+    }
+  }
+
+  function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior: 'smooth'});
+  }
+
+  function searchProducts(){
+    let input = document.getElementById("searchBox").value.toLowerCase();
+    let filtered = allProducts.filter(p => p.name.toLowerCase().includes(input));
+
+    let notFound = document.getElementById("notFoundMsg");
+
+    if(filtered.length === 0){
+      document.getElementById("productList").innerHTML = "";
+      notFound.style.display = "block";
+    } else {
+      notFound.style.display = "none";
+      renderProducts(filtered);
+    }
+  }
+
+  renderProducts();
+</script>
+
+</body>
+</html>
